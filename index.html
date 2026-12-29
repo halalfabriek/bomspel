@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nl" data-staat="start">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#12cdbe">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bom">
+  <meta name="format-detection" content="telephone=no">
+  <title>Bom</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icoon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="stijl.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <main id="spel">
+      <button id="tandwiel" class="tandwiel" type="button" aria-label="Instellingen">
+        <svg viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="#111">
+            <rect x="-10" y="-46" width="20" height="92" rx="4"/>
+            <rect x="-10" y="-46" width="20" height="92" rx="4" transform="rotate(45)"/>
+            <rect x="-10" y="-46" width="20" height="92" rx="4" transform="rotate(90)"/>
+            <rect x="-10" y="-46" width="20" height="92" rx="4" transform="rotate(135)"/>
+            <circle r="33"/>
+          </g>
+          <circle class="gat" r="14"/>
+        </svg>
+      </button>
+
+      <button id="bom" class="bom" type="button" aria-label="Start de bom">
+        <svg class="grond" viewBox="0 0 370 440" aria-hidden="true"><ellipse cx="185" cy="424" rx="118" ry="15"/></svg>
+        <span id="wiebel" class="wiebel">
+          <span id="schok" class="schok">
+            <svg viewBox="0 0 370 440" aria-hidden="true">
+              <!-- lont -->
+              <path d="M271 124C276 74 338 108 314 48" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round"/>
+              <path d="M271 124C276 74 338 108 314 48" fill="none" stroke="#f3dfb0" stroke-width="13" stroke-linecap="round"/>
+              <path d="M271 124C276 74 338 108 314 48" fill="none" stroke="#b98a45" stroke-width="13" stroke-dasharray="5 11"/>
+              <!-- hals -->
+              <g transform="translate(258 149) rotate(30)">
+                <rect x="-42" y="-36" width="84" height="60" rx="8" fill="#4b4b58" stroke="#000" stroke-width="13"/>
+                <path d="M-24 -23V8" stroke="#8d8d9c" stroke-width="10" stroke-linecap="round"/>
+              </g>
+              <!-- lijf -->
+              <circle cx="185" cy="275" r="143" fill="#1d1d24" stroke="#000" stroke-width="16"/>
+              <path d="M306 236A128 128 0 0 1 122 387A150 150 0 0 0 306 236Z" fill="#383845"/>
+              <path d="M78 262C80 214 112 178 152 170C168 167 172 187 157 193C128 204 110 228 105 263C102 281 78 281 78 262Z" fill="#fff"/>
+              <text id="tijd" x="185" y="313" text-anchor="middle" fill="#fff" hidden></text>
+              <!-- vlam -->
+              <g transform="translate(313 46)">
+                <g id="vonken"></g>
+                <g class="vlam">
+                  <path d="M0 -44L10 -19L35 -30L23 -6L46 7L20 12L25 37L3 21L-16 40L-17 14L-43 12L-22 -5L-36 -27L-11 -19Z" fill="#ff5a1f" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+                  <path d="M0 -23L7 -8L20 -12L13 1L22 9L8 10L6 22L-4 11L-16 16L-11 3L-21 -6L-7 -7Z" fill="#ffe34d"/>
+                </g>
+              </g>
+            </svg>
+          </span>
+        </span>
+      </button>
+
+      <div class="onderschrift">
+        <p id="melding" role="status"></p>
+        <p id="hint">Tik om te starten</p>
+      </div>
+
+      <button id="stop" class="stop" type="button" hidden>
+        <span id="stopvulling" class="stopvulling"></span>
+        <span class="stoptekst">Houd vast om te stoppen</span>
+      </button>
+    </main>
+
+    <section id="boem" hidden>
+      <svg id="ontploffing" class="ontploffing" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="ster1" class="ster ster1" fill="#ff8a00" stroke="#000" stroke-width="12" stroke-linejoin="round"/>
+        <path id="ster2" class="ster ster2" fill="#ffdf2e" stroke="#000" stroke-width="12" stroke-linejoin="round"/>
+        <g id="rook"></g>
+      </svg>
+      <h1 class="boemtekst" aria-label="BOEM!">
+        <svg viewBox="-16 -22 592 190" aria-hidden="true" fill="#fff" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke" fill-rule="evenodd">
+          <path transform="translate(4 14) rotate(-7 50 70)" d="M0 4L62 0Q98 4 92 40Q90 60 76 66Q104 74 100 104Q96 138 58 140L4 136ZM34 32V52L52 50Q60 48 60 40Q60 31 52 30ZM36 82V108L56 107Q67 104 67 94Q66 82 56 80Z"/>
+          <path transform="translate(116 0) rotate(3 55 70)" d="M56 0Q112 2 110 72Q108 142 52 140Q-2 138 0 68Q4 -2 56 0ZM55 36Q38 36 38 70Q38 104 54 105Q72 104 72 70Q72 36 55 36Z"/>
+          <path transform="translate(242 10) rotate(-4 45 70)" d="M2 2L86 -2L88 32L38 34L39 52L78 50L79 84L40 86L41 106L90 104L92 138L6 142Z"/>
+          <path transform="translate(348 0) rotate(4 66 70)" d="M0 142L10 0L46 -2L66 56L88 -4L124 0L132 140L96 142L93 66L76 118L56 118L41 68L37 142Z"/>
+          <path transform="translate(504 -4) rotate(10 25 70)" d="M4 0L50 -4L40 90L14 92ZM12 108L42 106L44 140L14 142Z"/>
+        </svg>
+      </h1>
+      <div id="naboem" class="naboem" hidden>
+        <button id="opnieuw" class="knop groot" type="button">Nog een keer</button>
+        <button id="naarstart" class="knop klein" type="button">Naar start</button>
+      </div>
+      <div id="flits" class="flits"></div>
+    </section>
+
+    <section id="instellingen" hidden aria-label="Instellingen">
+      <div class="lijst">
+        <h2 id="tijdkop">Hoe lang tikt de bom?</h2>
+        <div class="keuze" role="radiogroup" aria-labelledby="tijdkop">
+          <label><input type="radio" name="modus" value="willekeurig"><span>Willekeurig</span></label>
+          <label><input type="radio" name="modus" value="vast"><span>Vast</span></label>
+        </div>
+
+        <div class="rij" data-modus="willekeurig">
+          <label for="min">Minimaal</label>
+          <div class="teller">
+            <button type="button" data-veld="min" data-stap="-1" aria-label="Minimum lager">−</button>
+            <input id="min" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="tijdfout">
+            <button type="button" data-veld="min" data-stap="1" aria-label="Minimum hoger">+</button>
+          </div>
+        </div>
+        <div class="rij" data-modus="willekeurig">
+          <label for="max">Maximaal</label>
+          <div class="teller">
+            <button type="button" data-veld="max" data-stap="-1" aria-label="Maximum lager">−</button>
+            <input id="max" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="tijdfout">
+            <button type="button" data-veld="max" data-stap="1" aria-label="Maximum hoger">+</button>
+          </div>
+        </div>
+        <div class="rij" data-modus="vast">
+          <label for="vast">Precies</label>
+          <div class="teller">
+            <button type="button" data-veld="vast" data-stap="-1" aria-label="Vaste tijd lager">−</button>
+            <input id="vast" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="tijdfout">
+            <button type="button" data-veld="vast" data-stap="1" aria-label="Vaste tijd hoger">+</button>
+          </div>
+        </div>
+        <p id="tijdfout" class="uitleg" role="status">In seconden</p>
+
+        <label class="rij schakel">
+          <span>Toon resterende tijd</span>
+          <input id="toonTijd" type="checkbox" role="switch">
+        </label>
+        <label class="rij schakel">
+          <span>Tikken versnelt<small>Verraadt het einde</small></span>
+          <input id="versnel" type="checkbox" role="switch">
+        </label>
+        <p id="schermuitleg" class="uitleg" hidden>Je iPhone houdt het scherm niet vanzelf aan. Zet Automatisch slot op minstens 5 minuten.</p>
+      </div>
+      <button id="klaar" class="knop groot" type="button">Klaar</button>
+    </section>
+  </div>
+</body>
+</html>
