@@ -3,6 +3,7 @@
 let ctx = null;
 let uitgang = null;
 let ruis = null;
+let zwaar = false;
 
 function maakRuis(ac, seconden) {
   const buffer = ac.createBuffer(1, Math.ceil(ac.sampleRate * seconden), ac.sampleRate);
@@ -67,9 +68,24 @@ export function maakUitgang(ac) {
   return demper;
 }
 
-export function bouwTik(ac, buffer, naar, t) {
-  ruisStoot(ac, buffer, naar, t, { type: 'bandpass', van: 3200, tot: 2300, q: 1.5, top: 6, opkomst: 0.001, uit: 0.022 });
-  toon(ac, naar, t, { vorm: 'triangle', van: 1250, tot: 800, glij: 0.025, top: 2.4, opkomst: 0.001, uit: 0.035 });
+// Kookwekker: een palletje valt in het tandwiel (klik), slaat aan (klak) en het kastje klinkt hol na.
+export function bouwTik(ac, buffer, naar, t, zwaar = true) {
+  const kracht = zwaar ? 1 : 0.75;
+  const klik = (moment, sterkte) => {
+    ruisStoot(ac, buffer, naar, moment, {
+      type: 'bandpass', van: 5200, tot: 3600, q: 1.2, top: 1.3 * sterkte, opkomst: 0.0005, uit: 0.007,
+    });
+    // Tonen die niet op elkaar passen, klinken als metaal.
+    for (const [hoogte, deel] of [[2730, 1], [4190, 0.7], [6370, 0.4]]) {
+      const f = zwaar ? hoogte : hoogte * 1.06;
+      toon(ac, naar, moment, { vorm: 'sine', van: f, tot: f * 0.99, glij: 0.02, top: 0.25 * deel * sterkte, opkomst: 0.0005, uit: 0.018 });
+    }
+  };
+  klik(t, 0.45 * kracht);
+  klik(t + 0.011, kracht);
+  toon(ac, naar, t + 0.011, {
+    vorm: 'triangle', van: zwaar ? 980 : 1060, tot: 820, glij: 0.03, top: 0.38 * kracht, opkomst: 0.001, uit: 0.03,
+  });
 }
 
 export function bouwKnal(ac, buffer, naar, t) {
@@ -136,7 +152,8 @@ export function tik(laatMs = 0) {
   hervat();
   // Een stilstaande klok zou alle gemiste tikken later tegelijk afspelen.
   if (ctx.state !== 'running' && ctx.currentTime > 0) return;
-  bouwTik(ctx, ruis, uitgang, ctx.currentTime + Math.max(0, TIK_MARGE_MS - laatMs) / 1000);
+  zwaar = !zwaar;
+  bouwTik(ctx, ruis, uitgang, ctx.currentTime + Math.max(0, TIK_MARGE_MS - laatMs) / 1000, zwaar);
 }
 
 export function knal() {
