@@ -67,8 +67,8 @@ export function kiesDuur(instellingen, toeval = Math.random) {
   return Math.round((veilig.min + toeval() * (veilig.max - veilig.min)) * 1000);
 }
 
-const TIK_MS = 1000;
-const SNELSTE_TIK_MS = 150;
+const TIK_MS = 200;
+const SNELSTE_TIK_MS = 70;
 
 export function tikAfstand(restMs, duurMs, versnel) {
   if (!versnel) return TIK_MS;
@@ -84,13 +84,15 @@ export function maakRonde(duurMs, versnel, begin) {
     einde,
     stap(nu) {
       const restMs = Math.max(0, einde - nu);
-      if (restMs === 0) return { klaar: true, tik: false, restMs };
+      if (restMs === 0) return { klaar: true, tik: false, laatMs: 0, restMs };
       let tik = false;
+      let laatMs = 0;
       while (nu >= volgendeTik) {
         tik = true;
+        laatMs = nu - volgendeTik;
         volgendeTik += tikAfstand(einde - volgendeTik, duurMs, versnel);
       }
-      return { klaar: false, tik, restMs };
+      return { klaar: false, tik, laatMs, restMs };
     },
   };
 }

@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke wijziging, anders blijven telefoons de oude versie tonen.
-const VERSIE = 1;
+const VERSIE = 2;
 const VOORVOEGSEL = 'digitale-bom-v';
 const CACHE = `${VOORVOEGSEL}${VERSIE}`;
 

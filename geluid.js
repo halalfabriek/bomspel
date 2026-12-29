@@ -3,7 +3,6 @@
 let ctx = null;
 let uitgang = null;
 let ruis = null;
-let tok = false;
 
 function maakRuis(ac, seconden) {
   const buffer = ac.createBuffer(1, Math.ceil(ac.sampleRate * seconden), ac.sampleRate);
@@ -68,13 +67,9 @@ export function maakUitgang(ac) {
   return demper;
 }
 
-export function bouwTik(ac, buffer, naar, t, laag) {
-  ruisStoot(ac, buffer, naar, t, {
-    type: 'bandpass', van: laag ? 1700 : 2500, tot: laag ? 1200 : 1800, q: 1.5, top: 5, opkomst: 0.001, uit: 0.04,
-  });
-  toon(ac, naar, t, {
-    vorm: 'triangle', van: laag ? 620 : 880, tot: laag ? 380 : 540, glij: 0.04, top: 2.2, opkomst: 0.001, uit: 0.06,
-  });
+export function bouwTik(ac, buffer, naar, t) {
+  ruisStoot(ac, buffer, naar, t, { type: 'bandpass', van: 3200, tot: 2300, q: 1.5, top: 6, opkomst: 0.001, uit: 0.022 });
+  toon(ac, naar, t, { vorm: 'triangle', van: 1250, tot: 800, glij: 0.025, top: 2.4, opkomst: 0.001, uit: 0.035 });
 }
 
 export function bouwKnal(ac, buffer, naar, t) {
@@ -133,13 +128,15 @@ function hervat() {
   if (ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 
-export function tik() {
+// Beelden komen nooit precies op tijd. Een vaste kleine vertraging min de achterstand houdt het ritme strak.
+const TIK_MARGE_MS = 35;
+
+export function tik(laatMs = 0) {
   if (!ctx) return;
   hervat();
   // Een stilstaande klok zou alle gemiste tikken later tegelijk afspelen.
   if (ctx.state !== 'running' && ctx.currentTime > 0) return;
-  tok = !tok;
-  bouwTik(ctx, ruis, uitgang, ctx.currentTime, tok);
+  bouwTik(ctx, ruis, uitgang, ctx.currentTime + Math.max(0, TIK_MARGE_MS - laatMs) / 1000);
 }
 
 export function knal() {

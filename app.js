@@ -84,7 +84,7 @@ function start() {
 }
 
 function speel(nu) {
-  const { klaar, tik, restMs } = ronde.stap(nu);
+  const { klaar, tik, laatMs, restMs } = ronde.stap(nu);
   if (klaar) {
     ontplof();
     return;
@@ -97,7 +97,7 @@ function speel(nu) {
     }
   }
   if (tik) {
-    geluid.tik();
+    geluid.tik(laatMs);
     schok();
   }
 }
@@ -131,12 +131,12 @@ function schok() {
   const beelden = rustig.matches
     ? [{ transform: 'scale(1)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }]
     : [
-      { transform: 'scale(1.09, 0.9)' },
-      { transform: `translateY(-5%) scale(0.95, 1.07) rotate(${kant * 5}deg)`, offset: 0.35 },
-      { transform: `scale(1.03, 0.97) rotate(${kant * -2}deg)`, offset: 0.7 },
+      { transform: 'scale(1.04, 0.96)' },
+      { transform: `translateY(-2%) scale(0.98, 1.03) rotate(${kant * 2.5}deg)`, offset: 0.35 },
+      { transform: `scale(1.01, 0.99) rotate(${kant * -1}deg)`, offset: 0.7 },
       { transform: 'none' },
     ];
-  el('schok').animate(beelden, { duration: rustig.matches ? 120 : 220, easing: 'ease-out' });
+  el('schok').animate(beelden, { duration: rustig.matches ? 120 : 160, easing: 'ease-out' });
 }
 
 // ---------- Tekenen ----------
